@@ -1,0 +1,205 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x2b (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3810,len:0x178c
+load:0x403c9700,len:0x4
+load:0x403c9704,len:0xcbc
+load:0x403cc700,len:0x2d9c
+entry 0x403c9914
+[0;32mI (27) boot: ESP-IDF v5.2.2-dirty 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Sep  4 2024 23:10:33[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v0.2[0m
+[0;32mI (34) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (39) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (44) boot.esp32s3: SPI Flash Size : 2MB[0m
+[0;32mI (49) boot: Enabling RNG early entropy source...[0m
+[0;32mI (54) boot: Partition Table:[0m
+[0;32mI (58) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (65) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (72) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (80) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (87) boot: End of partition table[0m
+[0;32mI (91) esp_image: segment 0: paddr=00010020 vaddr=3c090020 size=23e70h (147056) map[0m
+[0;32mI (126) esp_image: segment 1: paddr=00033e98 vaddr=3fc97d00 size=03f70h ( 16240) load[0m
+[0;32mI (130) esp_image: segment 2: paddr=00037e10 vaddr=40374000 size=08208h ( 33288) load[0m
+[0;32mI (139) esp_image: segment 3: paddr=00040020 vaddr=42000020 size=80184h (524676) map[0m
+[0;32mI (235) esp_image: segment 4: paddr=000c01ac vaddr=4037c208 size=0ba58h ( 47704) load[0m
+[0;32mI (253) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (254) boot: Disabling RNG early entropy source...[0m
+[0;32mI (265) cpu_start: Multicore app[0m
+[0;32mI (275) cpu_start: Pro cpu start user code[0m
+[0;32mI (275) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (275) cpu_start: Application information:[0m
+[0;32mI (278) cpu_start: Project name:     gatt_server_demos[0m
+[0;32mI (284) cpu_start: App version:      1[0m
+[0;32mI (288) cpu_start: Compile time:     Sep  4 2024 23:10:18[0m
+[0;32mI (294) cpu_start: ELF file SHA256:  7a236a7b4...[0m
+[0;32mI (300) cpu_start: ESP-IDF:          v5.2.2-dirty[0m
+[0;32mI (305) cpu_start: Min chip rev:     v0.0[0m
+[0;32mI (310) cpu_start: Max chip rev:     v0.99 [0m
+[0;32mI (315) cpu_start: Chip rev:         v0.2[0m
+[0;32mI (319) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (327) heap_init: At 3FC9FD98 len 00049978 (294 KiB): RAM[0m
+[0;32mI (333) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (339) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (345) heap_init: At 600FE010 len 00001FD8 (7 KiB): RTCRAM[0m
+[0;32mI (352) spi_flash: detected chip: gd[0m
+[0;32mI (355) spi_flash: flash io: dio[0m
+[0;33mW (359) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (373) sleep: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (380) sleep: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (387) coexist: coex firmware version: d96c1e51f[0m
+[0;32mI (392) coexist: coexist rom version e7ae62f[0m
+[0;32mI (397) main_task: Started on CPU0[0m
+[0;32mI (407) main_task: Calling app_main()[0m
+[0;32mI (427) BLE_INIT: BT controller compile version [c23ab4c][0m
+[0;32mI (427) BLE_INIT: Bluetooth MAC: 24:58:7c:d0:96:36[0m
+[0;32mI (427) phy_init: phy_version 670,b7bc9b9,Apr 30 2024,10:54:13[0m
+[0;32mI (517) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (517) GATTS_DEMO: 蓝牙配置REGISTER_APP_EVT, status 0, app_id 0[0m
+[0;32mI (517) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (527) GATTS_DEMO: 蓝牙GATTS创建  CREATE_SERVICE_EVT, status 0,  service_handle 40[0m
+[0;32mI (537) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (537) GATTS_DEMO: 服务开始的回调事件 SERVICE_START_EVT, status 0, service_handle 40[0m
+[0;32mI (547) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (547) GATTS_DEMO: services添加character事件  ADD_CHAR_EVT, status 0,  attr_handle 42, service_handle 40[0m
+[0;32mI (557) GATTS_DEMO: services添加character成功 the gatts demo char length = 3[0m
+[0;32mI (567) GATTS_DEMO: prf_char[0] =11[0m
+[0;32mI (577) GATTS_DEMO: prf_char[1] =22[0m
+[0;32mI (577) GATTS_DEMO: prf_char[2] =33[0m
+[0;32mI (587) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (587) GATTS_DEMO: ADD_DESCR_EVT, status 0, attr_handle 43, service_handle 40[0m
+[0;32mI (597) gpio: GPIO[2]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (607) gpio: GPIO[0]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+TWAI Driver installed
+TWAI Driver started
+[0;32mI (617) TWAI 状态: state: 1  发送队列(msgs_to_tx): 0  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (637) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (657) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (667) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (697) main_task: Returned from app_main()[0m
+开始接收报文 receive_msg[0;32mI (2697) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (2697) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (4717) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (4717) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (6737) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (6737) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (8757) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (8757) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (10777) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (10777) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (12797) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (12797) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (14817) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (14817) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (16837) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (16837) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (18857) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (18857) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (20877) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (20877) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (22897) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (22897) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (24917) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (24917) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (26937) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (26937) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (28957) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (28957) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (30977) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (30977) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (32997) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (32997) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (35017) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (35017) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (37037) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (37037) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (39057) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (39057) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (41077) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (41077) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (43097) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (43097) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (45117) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (45117) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (47137) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (47137) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (49157) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (49157) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (51177) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (51177) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (53197) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (53197) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (55217) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (55217) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (57237) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (57237) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (59257) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (59257) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (61277) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (61277) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (63297) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (63297) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (65317) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (65317) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (67337) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (67337) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (69357) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (69357) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (71377) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (71377) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (73397) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (73397) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (75417) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (75417) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (77437) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (77437) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (79457) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (79457) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m
+[0;32mI (81477) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;32mI (81477) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 0  
+[0m

@@ -1,0 +1,399 @@
+�ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x2b (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3810,len:0x178c
+load:0x403c9700,len:0x4
+load:0x403c9704,len:0xcbc
+load:0x403cc700,len:0x2d9c
+entry 0x403c9914
+[0;32mI (27) boot: ESP-IDF v5.2.2-dirty 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Sep  4 2024 23:10:33[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v0.2[0m
+[0;32mI (34) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (39) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (44) boot.esp32s3: SPI Flash Size : 2MB[0m
+[0;32mI (49) boot: Enabling RNG early entropy source...[0m
+[0;32mI (54) boot: Partition Table:[0m
+[0;32mI (58) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (65) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (72) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (80) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (87) boot: End of partition table[0m
+[0;32mI (91) esp_image: segment 0: paddr=00010020 vaddr=3c090020 size=23e70h (147056) map[0m
+[0;32mI (126) esp_image: segment 1: paddr=00033e98 vaddr=3fc97d00 size=03f70h ( 16240) load[0m
+[0;32mI (130) esp_image: segment 2: paddr=00037e10 vaddr=40374000 size=08208h ( 33288) load[0m
+[0;32mI (139) esp_image: segment 3: paddr=00040020 vaddr=42000020 size=80140h (524608) map[0m
+[0;32mI (235) esp_image: segment 4: paddr=000c0168 vaddr=4037c208 size=0ba58h ( 47704) load[0m
+[0;32mI (253) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (254) boot: Disabling RNG early entropy source...[0m
+[0;32mI (265) cpu_start: Multicore app[0m
+[0;32mI (275) cpu_start: Pro cpu start user code[0m
+[0;32mI (275) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (275) cpu_start: Application information:[0m
+[0;32mI (278) cpu_start: Project name:     gatt_server_demos[0m
+[0;32mI (284) cpu_start: App version:      1[0m
+[0;32mI (288) cpu_start: Compile time:     Sep  4 2024 23:10:18[0m
+[0;32mI (294) cpu_start: ELF file SHA256:  e861f1235...[0m
+[0;32mI (300) cpu_start: ESP-IDF:          v5.2.2-dirty[0m
+[0;32mI (305) cpu_start: Min chip rev:     v0.0[0m
+[0;32mI (310) cpu_start: Max chip rev:     v0.99 [0m
+[0;32mI (315) cpu_start: Chip rev:         v0.2[0m
+[0;32mI (319) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (327) heap_init: At 3FC9FD98 len 00049978 (294 KiB): RAM[0m
+[0;32mI (333) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (339) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (345) heap_init: At 600FE010 len 00001FD8 (7 KiB): RTCRAM[0m
+[0;32mI (352) spi_flash: detected chip: gd[0m
+[0;32mI (355) spi_flash: flash io: dio[0m
+[0;33mW (359) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (373) sleep: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (380) sleep: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (387) coexist: coex firmware version: d96c1e51f[0m
+[0;32mI (392) coexist: coexist rom version e7ae62f[0m
+[0;32mI (397) main_task: Started on CPU0[0m
+[0;32mI (407) main_task: Calling app_main()[0m
+[0;32mI (427) BLE_INIT: BT controller compile version [c23ab4c][0m
+[0;32mI (427) BLE_INIT: Bluetooth MAC: 24:58:7c:d0:96:36[0m
+[0;32mI (427) phy_init: phy_version 670,b7bc9b9,Apr 30 2024,10:54:13[0m
+[0;32mI (507) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (507) GATTS_DEMO: 蓝牙配置REGISTER_APP_EVT, status 0, app_id 0[0m
+[0;32mI (507) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (507) GATTS_DEMO: 蓝牙GATTS创建  CREATE_SERVICE_EVT, status 0,  service_handle 40[0m
+[0;32mI (517) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (527) GATTS_DEMO: 服务开始的回调事件 SERVICE_START_EVT, status 0, service_handle 40[0m
+[0;32mI (537) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (537) GATTS_DEMO: services添加character事件  ADD_CHAR_EVT, status 0,  attr_handle 42, service_handle 40[0m
+[0;32mI (547) GATTS_DEMO: services添加character成功 the gatts demo char length = 3[0m
+[0;32mI (557) GATTS_DEMO: prf_char[0] =11[0m
+[0;32mI (557) GATTS_DEMO: prf_char[1] =22[0m
+[0;32mI (567) GATTS_DEMO: prf_char[2] =33[0m
+[0;32mI (567) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (577) GATTS_DEMO: ADD_DESCR_EVT, status 0, attr_handle 43, service_handle 40[0m
+[0;32mI (587) gpio: GPIO[2]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (587) gpio: GPIO[0]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+TWAI Driver installed
+TWAI Driver started
+[0;32mI (607) TWAI 状态: state: 1  发送队列(msgs_to_tx): 0  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 130  [0m
+[0;32mI (617) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 21  
+[0m
+[0;32mI (647) main_task: Returned from app_main()[0m
+开始接收报文 receive_msg[0;32mI (7417) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (7417) GATTS_DEMO: ESP_GATTS_CONNECT_EVT, conn_id 0, remote d0:3c:1f:3b:1a:81:[0m
+[0;32mI (7417) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (7427) GATTS_DEMO: 蓝牙MTU事件 ESP_GATTS_MTU_EVT, MTU 512[0m
+[0;32mI (8907) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (8907) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 4, handle 43[0m
+[0;33mW (8917) GATTS_DEMO: GATT_WRITE_EVT, value len 2, value :[0m
+[0;32mI (8917) GATTS_DEMO: 01 00 [0m
+frameId256值: 991902928, --- 1070263556  
+[0;32mI (8927) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;32mI (8937) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 130  [0m
+[0;32mI (8947) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 85844  
+[0m
+[0;32mI (8987) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (8987) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (9427) GATTS_DEMO: update connection params status = 16, min_int = 16, max_int = 32,conn_int = 30,latency = 0, timeout = 400[0m
+[0;32mI (20577) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (20577) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 6, handle 42[0m
+[0;33mW (20577) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (20587) GATTS_DEMO: 12 00 fd 17 05 70 00 00 01 00 00 00 [0m
+frameId302054679值: 5, --- 0  
+[0;32mI (20597) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;32mI (20597) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 130  [0m
+[0;32mI (20617) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 206662  
+[0m
+[0;32mI (20657) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (20657) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (20657) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 7, handle 42[0m
+[0;33mW (20657) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (20667) GATTS_DEMO: 03 00 fd 17 00 00 00 00 00 00 00 00 [0m
+frameId50396439值: 0, --- 0  
+[0;32mI (20677) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;32mI (20687) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 130  [0m
+TWAI 上一次传输丢失仲裁 TWAI_ALERT_ARB_LOST  
+[0;32mI (20697) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 0 -总线错误计数(bus_error_count): 207694  
+[0m
+TWAI 上一次传输丢失仲裁 TWAI_ALERT_ARB_LOST  
+[0;32mI (20747) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (20747) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (20747) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 8, handle 42[0m
+[0;33mW (20757) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (20757) GATTS_DEMO: 12 00 fd 17 17 70 00 00 00 00 40 3f [0m
+frameId302054679值: 23, --- 63  
+[0;32mI (20767) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;32mI (20777) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 119  -接收错误计数(rx_error_counter): 130  [0m
+TWAI 上一次传输丢失仲裁 TWAI_ALERT_ARB_LOST  
+[0;32mI (20787) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 4 -总线错误计数(bus_error_count): 208860  
+[0m
+TWAI 上一次传输丢失仲裁 TWAI_ALERT_ARB_LOST  
+[0;32mI (20837) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (20837) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (20837) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 9, handle 42[0m
+[0;33mW (20847) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (20847) GATTS_DEMO: 12 00 fd 17 16 70 00 00 0f e9 97 3e [0m
+frameId302054679值: 22, --- 62  
+[0;32mI (20857) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;32mI (20867) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 222  -接收错误计数(rx_error_counter): 130  [0m
+[0;32mI (20877) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 13 -总线错误计数(bus_error_count): 209972  
+[0m
+[0;32mI (20927) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (23047) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (23047) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 10, handle 42[0m
+[0;33mW (23057) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (23057) GATTS_DEMO: 12 00 fd 17 05 70 00 00 01 00 00 00 [0m
+frameId302054679值: 5, --- 0  
+[0;32mI (23067) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;32mI (23077) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 253  -接收错误计数(rx_error_counter): 130  [0m
+TWAI 上一次传输丢失仲裁 TWAI_ALERT_ARB_LOST  
+[0;32mI (23087) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 13 -总线错误计数(bus_error_count): 239374  
+[0m
+[0;32mI (23137) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (23137) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (23137) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 11, handle 42[0m
+[0;33mW (23137) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (23147) GATTS_DEMO: 03 00 fd 17 00 00 00 00 00 00 00 00 [0m
+frameId50396439值: 0, --- 0  
+[0;32mI (23157) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;31mE (23167) TWAI 发送: 103, -- ESP_ERR_INVALID_STATE[0m
+[0;31mE (23167) TWAI 状态: state: 2  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 128  -接收错误计数(rx_error_counter): 0  [0m
+[0;31mE (23187) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 19 -总线错误计数(bus_error_count): 239411  
+[0m
+[0;33mW (23207) TWAI 重启: 重启[0m
+[0;32mI (23227) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (23227) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (23227) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 12, handle 42[0m
+[0;33mW (23227) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (23237) GATTS_DEMO: 12 00 fd 17 17 70 00 00 00 00 40 3f [0m
+frameId302054679值: 23, --- 63  
+[0;32mI (23247) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;31mE (23257) TWAI 发送: 103, -- ESP_ERR_INVALID_STATE[0m
+[0;31mE (23257) TWAI 状态: state: 0  发送队列(msgs_to_tx): 0  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;31mE (23277) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 19 -总线错误计数(bus_error_count): 239411  
+[0m
+[0;33mW (23297) TWAI 重启: 重启[0m
+TWAI 有错误计数器超过了错误报警限制 TWAI_ALERT_ABOVE_ERR_WARN  
+TWAI 控制器已进入被动错误状态 TWAI_ALERT_ERR_PASS  
+[0;32mI (23317) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (23317) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (23327) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 13, handle 42[0m
+[0;33mW (23337) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (23337) GATTS_DEMO: 12 00 fd 17 16 70 00 00 db f9 0e 3f [0m
+frameId302054679值: 22, --- 63  
+[0;32mI (23347) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;32mI (23357) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 8  -接收错误计数(rx_error_counter): 131  [0m
+TWAI 上一次传输丢失仲裁 TWAI_ALERT_ARB_LOST  
+[0;32mI (23377) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 19 -总线错误计数(bus_error_count): 239411  
+[0m
+TWAI 上一次传输丢失仲裁 TWAI_ALERT_ARB_LOST  
+[0;32mI (23417) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (25527) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (25527) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 14, handle 42[0m
+[0;33mW (25527) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (25537) GATTS_DEMO: 12 00 fd 17 05 70 00 00 01 00 00 00 [0m
+frameId302054679值: 5, --- 0  
+[0;32mI (25547) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;32mI (25547) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 175  -接收错误计数(rx_error_counter): 131  [0m
+[0;32mI (25567) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 25 -总线错误计数(bus_error_count): 239411  
+[0m
+[0;32mI (25607) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (25607) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (25607) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 15, handle 42[0m
+[0;33mW (25607) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (25617) GATTS_DEMO: 03 00 fd 17 00 00 00 00 00 00 00 00 [0m
+frameId50396439值: 0, --- 0  
+[0;32mI (25627) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;32mI (25637) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 174  -接收错误计数(rx_error_counter): 131  [0m
+[0;32mI (25647) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 25 -总线错误计数(bus_error_count): 239411  
+[0m
+[0;32mI (25687) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (25687) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (25687) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 16, handle 42[0m
+[0;33mW (25697) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (25697) GATTS_DEMO: 12 00 fd 17 17 70 00 00 00 00 40 3f [0m
+frameId302054679值: 23, --- 63  
+[0;32mI (25707) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;32mI (25717) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 173  -接收错误计数(rx_error_counter): 131  [0m
+[0;32mI (25727) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 25 -总线错误计数(bus_error_count): 239411  
+[0m
+[0;32mI (25777) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (25777) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (25777) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 17, handle 42[0m
+[0;33mW (25777) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (25787) GATTS_DEMO: 12 00 fd 17 16 70 00 00 01 bc 75 3f [0m
+frameId302054679值: 22, --- 63  
+[0;32mI (25797) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;32mI (25807) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 172  -接收错误计数(rx_error_counter): 131  [0m
+[0;32mI (25817) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 25 -总线错误计数(bus_error_count): 239411  
+[0m
+[0;32mI (25867) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (27097) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (27097) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 18, handle 42[0m
+[0;33mW (27107) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (27107) GATTS_DEMO: 12 00 fd 17 05 70 00 00 01 00 00 00 [0m
+frameId302054679值: 5, --- 0  
+[0;32mI (27117) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;32mI (27127) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 171  -接收错误计数(rx_error_counter): 131  [0m
+[0;32mI (27137) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 25 -总线错误计数(bus_error_count): 239411  
+[0m
+[0;32mI (27187) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (27187) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (27187) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 19, handle 42[0m
+[0;33mW (27187) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (27197) GATTS_DEMO: 03 00 fd 17 00 00 00 00 00 00 00 00 [0m
+frameId50396439值: 0, --- 0  
+[0;32mI (27207) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;32mI (27217) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 170  -接收错误计数(rx_error_counter): 131  [0m
+[0;32mI (27227) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 25 -总线错误计数(bus_error_count): 239411  
+[0m
+[0;32mI (27267) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (27267) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (27267) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 20, handle 42[0m
+[0;33mW (27277) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (27277) GATTS_DEMO: 12 00 fd 17 17 70 00 00 00 00 40 3f [0m
+frameId302054679值: 23, --- 63  
+[0;32mI (27287) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;32mI (27297) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 169  -接收错误计数(rx_error_counter): 131  [0m
+[0;32mI (27307) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 25 -总线错误计数(bus_error_count): 239411  
+[0m
+[0;32mI (27357) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (27357) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (27357) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 21, handle 42[0m
+[0;33mW (27357) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (27367) GATTS_DEMO: 12 00 fd 17 16 70 00 00 df 4f a5 3f [0m
+frameId302054679值: 22, --- 63  
+[0;32mI (27377) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;32mI (27387) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 168  -接收错误计数(rx_error_counter): 131  [0m
+[0;32mI (27397) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 25 -总线错误计数(bus_error_count): 239411  
+[0m
+[0;32mI (27447) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (28257) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (28267) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 22, handle 42[0m
+[0;33mW (28267) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (28267) GATTS_DEMO: 12 00 fd 17 05 70 00 00 01 00 00 00 [0m
+frameId302054679值: 5, --- 0  
+[0;32mI (28277) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;32mI (28287) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 167  -接收错误计数(rx_error_counter): 131  [0m
+[0;32mI (28307) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 25 -总线错误计数(bus_error_count): 239411  
+[0m
+[0;32mI (28347) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (28347) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (28347) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 23, handle 42[0m
+[0;33mW (28347) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (28357) GATTS_DEMO: 03 00 fd 17 00 00 00 00 00 00 00 00 [0m
+frameId50396439值: 0, --- 0  
+[0;32mI (28367) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;32mI (28377) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 166  -接收错误计数(rx_error_counter): 131  [0m
+[0;32mI (28387) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 25 -总线错误计数(bus_error_count): 239411  
+[0m
+[0;32mI (28427) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (28427) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (28427) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 24, handle 42[0m
+[0;33mW (28437) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (28437) GATTS_DEMO: 12 00 fd 17 17 70 00 00 00 00 40 3f [0m
+frameId302054679值: 23, --- 63  
+[0;32mI (28447) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;32mI (28457) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 165  -接收错误计数(rx_error_counter): 131  [0m
+[0;32mI (28467) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 25 -总线错误计数(bus_error_count): 239411  
+[0m
+[0;32mI (28517) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (28517) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (28517) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 25, handle 42[0m
+[0;33mW (28517) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (28527) GATTS_DEMO: 12 00 fd 17 16 70 00 00 71 8a 8e bc [0m
+frameId302054679值: 22, --- 188  
+[0;32mI (28537) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;32mI (28547) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 164  -接收错误计数(rx_error_counter): 131  [0m
+[0;32mI (28557) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 25 -总线错误计数(bus_error_count): 239411  
+[0m
+[0;32mI (28607) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (29687) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (29687) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 26, handle 42[0m
+[0;33mW (29687) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (29697) GATTS_DEMO: 12 00 fd 17 05 70 00 00 01 00 00 00 [0m
+frameId302054679值: 5, --- 0  
+[0;32mI (29707) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;32mI (29707) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 163  -接收错误计数(rx_error_counter): 131  [0m
+TWAI 上一次传输丢失仲裁 TWAI_ALERT_ARB_LOST  
+[0;32mI (29727) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 25 -总线错误计数(bus_error_count): 239411  
+[0m
+[0;32mI (29777) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (29777) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (29777) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 27, handle 42[0m
+[0;33mW (29777) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (29787) GATTS_DEMO: 03 00 fd 17 00 00 00 00 00 00 00 00 [0m
+frameId50396439值: 0, --- 0  
+[0;32mI (29797) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;32mI (29807) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 162  -接收错误计数(rx_error_counter): 131  [0m
+[0;32mI (29817) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 26 -总线错误计数(bus_error_count): 239411  
+[0m
+[0;32mI (29857) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (29857) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (29857) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 28, handle 42[0m
+[0;33mW (29867) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (29867) GATTS_DEMO: 12 00 fd 17 17 70 00 00 00 00 40 3f [0m
+frameId302054679值: 23, --- 63  
+[0;32mI (29877) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;32mI (29887) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 161  -接收错误计数(rx_error_counter): 131  [0m
+[0;32mI (29897) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 26 -总线错误计数(bus_error_count): 239411  
+[0m
+[0;32mI (29947) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (29947) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (29947) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 29, handle 42[0m
+[0;33mW (29947) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (29957) GATTS_DEMO: 12 00 fd 17 16 70 00 00 c1 17 e6 bf [0m
+frameId302054679值: 22, --- 191  
+[0;32mI (29967) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;32mI (29977) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 160  -接收错误计数(rx_error_counter): 131  [0m
+[0;32mI (29987) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 26 -总线错误计数(bus_error_count): 239411  
+[0m
+[0;32mI (30037) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (31677) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (31677) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 30, handle 42[0m
+[0;33mW (31677) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (31687) GATTS_DEMO: 12 00 fd 17 05 70 00 00 01 00 00 00 [0m
+frameId302054679值: 5, --- 0  
+[0;32mI (31697) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;32mI (31697) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 159  -接收错误计数(rx_error_counter): 131  [0m
+TWAI 上一次传输丢失仲裁 TWAI_ALERT_ARB_LOST  
+[0;32mI (31717) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 26 -总线错误计数(bus_error_count): 239411  
+[0m
+[0;32mI (31767) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (31767) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (31767) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 31, handle 42[0m
+[0;33mW (31767) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (31777) GATTS_DEMO: 03 00 fd 17 00 00 00 00 00 00 00 00 [0m
+frameId50396439值: 0, --- 0  
+[0;32mI (31787) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;31mE (31797) TWAI 发送: 103, -- ESP_ERR_INVALID_STATE[0m
+[0;31mE (31797) TWAI 状态: state: 2  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 128  -接收错误计数(rx_error_counter): 0  [0m
+[0;31mE (31817) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 32 -总线错误计数(bus_error_count): 239411  
+[0m
+[0;33mW (31837) TWAI 重启: 重启[0m
+[0;32mI (31857) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (31857) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (31857) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 32, handle 42[0m
+[0;33mW (31857) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (31867) GATTS_DEMO: 12 00 fd 17 17 70 00 00 00 00 40 3f [0m
+frameId302054679值: 23, --- 63  
+[0;32mI (31877) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;31mE (31887) TWAI 发送: 103, -- ESP_ERR_INVALID_STATE[0m
+[0;31mE (31887) TWAI 状态: state: 0  发送队列(msgs_to_tx): 0  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 0  [0m
+[0;31mE (31907) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 32 -总线错误计数(bus_error_count): 239411  
+[0m
+[0;33mW (31927) TWAI 重启: 重启[0m
+TWAI 有错误计数器超过了错误报警限制 TWAI_ALERT_ABOVE_ERR_WARN  
+TWAI 控制器已进入被动错误状态 TWAI_ALERT_ERR_PASS  
+[0;32mI (31947) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
+[0;32mI (31947) GATTS_DEMO: a服务的事件函数处理[0m
+[0;32mI (31957) GATTS_DEMO: 蓝牙写入事件 GATT_WRITE_EVT, conn_id 0, trans_id 33, handle 42[0m
+[0;33mW (31967) GATTS_DEMO: GATT_WRITE_EVT, value len 12, value :[0m
+[0;32mI (31967) GATTS_DEMO: 12 00 fd 17 16 70 00 00 0d be 0c c0 [0m
+frameId302054679值: 22, --- 192  
+[0;32mI (31977) TWAI_CUSTOM: -----发送can数据指令------[0m
+[0;32mI (31987) TWAI 状态: state: 1  发送队列(msgs_to_tx): 1  -接收队列(msgs_to_tx), 0 -发送错误计数(tx_error_counter): 0  -接收错误计数(rx_error_counter): 133  [0m
+[0;32mI (32007) TWAI 状态: -发送失败计数(tx_failed_count): 0  -接收失败计数(rx_missed_count): 0 -接收队列的溢出丢失数(rx_overrun_count): 0 -仲裁失败计数(arb_lost_count): 32 -总线错误计数(bus_error_count): 239411  
+[0m
+[0;32mI (32047) TWAI_CUSTOM: -----发送can数据指令结束-----[0m
