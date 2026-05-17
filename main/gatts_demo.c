@@ -16,6 +16,12 @@
 #include "esp_bt_main.h"
 #include "esp_gatt_common_api.h"
 #include "sdkconfig.h"
+#include "./cybergear/decoder.h"
+#include "./cybergear/decoder.c"
+#include "./cybergear/encoder.h"
+#include "./cybergear/encoder.c"
+#include "./cybergear/simpleCmd.h"
+#include "./cybergear/simpleCmd.c"
 
 // #include "freertos/queue.h"
 // #include "freertos/semphr.h"
@@ -57,6 +63,8 @@ static void gatts_profile_a_event_handler(esp_gatts_cb_event_t event, esp_gatt_i
 
 #define PROFILE_NUM 1
 #define PROFILE_A_APP_ID 0
+
+static CyberGear_State_t cur_motor_state;
 
 
 void numToUint8Array(float num, uint8_t arr[4]) {
@@ -756,16 +764,33 @@ void receive_msg() { // 发送相同的消息时，好像有时会丢失
   while(true) { // FreeRTOS: FreeRTOS Task "TWAI_rx" should not return, Aborting now! 这个函数应该要死循环，不然报错
     twai_message_t rx_msg;
     twai_receive(&rx_msg, portMAX_DELAY);
-    ESP_LOGW(EXAMPLE_TAG, "接收接收到can信号: %lu", rx_msg.identifier);
+    ESP_LOGW(EXAMPLE_TAG, "--接收接收到can信号: %lu", rx_msg.identifier);
+
+    CyberGear_Parse(rx_msg.identifier, rx_msg.data, &cur_motor_state);
+
+    // CyberGear_State_t cur_motor_state;
+
+    /// （通信类型 2） 用来向主机反馈电机运行状态
+    /// 从帧id中获取通讯类型
+    // if(){
+
+    // }
+    // CyberGear_Decode_Feedback(rx_msg.identifier, rx_msg.data, &cur_motor_state); // 解码反馈数据，打印到串口
+    // printf("--ID: %d, Pos: %.2f, Spd: %.2f\n, T: %.2f, TEMP: %.2f", cur_motor_state.motor_id, cur_motor_state.position, cur_motor_state.speed, cur_motor_state.torque, cur_motor_state.temperature);
+    
+    // motor_parse(rx_msg.identifier, rx_msg.data, &cur_motor_state);
     
     // 发送通知
     uint8_t notify_data[12];
 
     // for (int i = 0; i < sizeof(rx_msg.data); ++i) {
+    printf("帧内容 : ");
     for (int i = 0; i < 12; ++i) {
+      // ESP_LOGW(EXAMPLE_TAG, "接收接收到can信号 内容: %lu", rx_msg.identifier);
       if(i < 4) {
         notify_data[i] = (rx_msg.identifier >> (8 * (3 - i))) & 0xff;
       }else {
+        printf(" 0x%02X", rx_msg.data[i - 4]);
         notify_data[i] = rx_msg.data[i - 4];
       }
         
@@ -885,5 +910,47 @@ void app_main()
     xTaskCreatePinnedToCore(receive_msg, "TWAI_rx", 4096, NULL, 1, NULL, tskNO_AFFINITY);
     xTaskCreatePinnedToCore(ctrl_task, "TWAI_ctrl", 4096, NULL, 2, NULL, tskNO_AFFINITY);
     // xTaskCreatePinnedToCore(recycle_transmit_msg, "TWAI_tx", 4096, NULL, 10, NULL, tskNO_AFFINITY); 
+    /// 测试发送can数据
+    printf("-----电机使能------");
+    CAN_Frame_t frame = motor_enable(23, 255);
+    // twai_transmit(&frame, portMAX_DELAY);
+    emitMsg(frame.can_id, frame.data);
+
+    vTaskDelay(pdMS_TO_TICKS(1000)); 
+
+    send_motor_pos_mode_cmd(23, 255, 1.0, 1.0);
+
+    vTaskDelay(pdMS_TO_TICKS(2000)); 
+
+    send_motor_pos_mode_cmd(23, 255, 1.0, 2.0);
+
+    vTaskDelay(pdMS_TO_TICKS(3000)); 
+
+    send_motor_pos_mode_cmd(23, 255, 1.0, 0.0);
+
+    // CAN_Frame_t frame_pos2 = motor_set_runmode(23, 255, 1); // 设置为位置模式
+    // emitMsg(frame_pos2.can_id, frame_pos2.data);
+
+    // CAN_Frame_t frame_spd1 = write_param(23, 255, PARAM_LIMIT_SPD, 1.0); 
+    // emitMsg(frame_spd1.can_id, frame_spd1.data);
+
+    // CAN_Frame_t frame_loc1 = write_param(23, 255, PARAM_LOC_REF, 0.0); 
+    // emitMsg(frame_loc1.can_id, frame_loc1.data);
+  
+
+    // printf("--写入参数帧id: %u,    ", frame2.can_id, frame2.data[0]);
+    // 打印出帧id和帧内容
+    // printf("--写入参数帧 id: %lu,  0x%02X, 0x%02X , 0x%02X, 0x%02X,  0x%02X, 0x%02X, 0x%02X, 0x%02X, ", frame2.can_id, frame2.data[0], frame2.data[1],frame2.data[2],frame2.data[3], frame2.data[4], frame2.data[5], frame2.data[6], frame2.data[7]);
+
+    vTaskDelay(pdMS_TO_TICKS(3000)); 
+    printf("-----读取参数------");
+    CAN_Frame_t frame1 = read_param(23, 255, 0X7005);
+    emitMsg(frame1.can_id, frame1.data);
+
+    vTaskDelay(pdMS_TO_TICKS(5000)); 
+    frame = motor_disable(23, 255);
+    printf("-----电机停止------");
+    emitMsg(frame.can_id, frame.data);
+
     return ;
 }

@@ -179,7 +179,7 @@ void recycle_transmit_msg() {
       emitMsg(id, data);
       // twai_transmit(&ping_message, portMAX_DELAY);
       // ESP_LOGI(EXAMPLE_TAG, "发送报文: %lu", ping_message.identifier);
-      vTaskDelay(pdMS_TO_TICKS(5));
+      vTaskDelay(pdMS_TO_TICKS(3000));
     }    
 } 
 
