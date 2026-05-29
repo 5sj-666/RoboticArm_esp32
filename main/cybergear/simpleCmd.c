@@ -21,6 +21,6 @@ void send_motor_pos_mode_cmd(uint8_t motorID, uint8_t master_id, float spd, floa
   // printf("--位置模式设置位置 id: %lu,  0x%02X, 0x%02X , 0x%02X, 0x%02X,  0x%02X, 0x%02X, 0x%02X, 0x%02X, ", frame_loc.can_id, frame_loc.data[0], frame_loc.data[1],frame_loc.data[2],frame_loc.data[3], frame_loc.data[4], frame_loc.data[5], frame_loc.data[6], frame_loc.data[7]);
 }
 
-void void send_motor_control_cmd(uint8_t motorID, float pos, float vel, float kp, float kd, float torque) {
-  
-}
+// void void send_motor_control_cmd(uint8_t motorID, float pos, float vel, float kp, float kd, float torque) {
+
+// }

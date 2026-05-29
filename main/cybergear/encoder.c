@@ -58,49 +58,49 @@ CAN_Frame_t CyberGear_Encode_Control(uint8_t target_id, float pos, float vel, fl
     return frame;
 }
 
-/**
- * @brief 运控模式发送函数 (通信类型 1)
- * @param motor_id  目标电机 ID
- * @param p_des     目标位置 (rad), 范围 [-12.5, 12.5]
- * @param v_des     目标速度 (rad/s), 范围 [-30.0, 30.0]
- * @param kp        位置比例增益, 范围 [0.0, 500.0]
- * @param kd        速度微分增益, 范围 [0.0, 5.0]
- * @param tau_ff    前馈力矩 (Nm), 范围 [-12.0, 12.0]
- */
-void motor_control_motion(uint8_t motor_id, float p_des, float v_des, float kp, float kd, float tau_ff) {
-    CAN_Frame_t frame;
-    uint8_t master_id = 0x00; // 主站 ID
+// /**
+//  * @brief 运控模式发送函数 (通信类型 1)
+//  * @param motor_id  目标电机 ID
+//  * @param p_des     目标位置 (rad), 范围 [-12.5, 12.5]
+//  * @param v_des     目标速度 (rad/s), 范围 [-30.0, 30.0]
+//  * @param kp        位置比例增益, 范围 [0.0, 500.0]
+//  * @param kd        速度微分增益, 范围 [0.0, 5.0]
+//  * @param tau_ff    前馈力矩 (Nm), 范围 [-12.0, 12.0]
+//  */
+// void motor_control_motion(uint8_t motor_id, float p_des, float v_des, float kp, float kd, float tau_ff) {
+//     CAN_Frame_t frame;
+//     // uint8_t master_id = 0x00; // 主站 ID
 
-    // 1. 将物理量映射为整数
-    uint16_t p_int = float_to_uint(p_des, -12.5f, 12.5f, 16);
-    uint16_t v_int = float_to_uint(v_des, -30.0f, 30.0f, 16);
-    uint16_t kp_int = float_to_uint(kp, 0.0f, 500.0f, 16);
-    uint16_t kd_int = float_to_uint(kd, 0.0f, 5.0f, 16);
-    uint16_t tau_int = float_to_uint(tau_ff, -12.0f, 12.0f, 12);
+//     // 1. 将物理量映射为整数
+//     uint16_t p_int = float_to_uint(p_des, -12.5f, 12.5f, 16);
+//     uint16_t v_int = float_to_uint(v_des, -30.0f, 30.0f, 16);
+//     uint16_t kp_int = float_to_uint(kp, 0.0f, 500.0f, 16);
+//     uint16_t kd_int = float_to_uint(kd, 0.0f, 5.0f, 16);
+//     uint16_t tau_int = float_to_uint(tau_ff, -12.0f, 12.0f, 12);
 
-    // 2. 构造扩展 CAN ID (29位)
-    // Bit 28-24: Type=1
-    // Bit 23-12: Torque (12 bits)
-    // Bit 11-8:  Master ID (4 bits, 实际小米 ID 占位可能略有不同，请以 1.0 版本文档为准)
-    // 注意：小米官方 ID 拼接逻辑较复杂，以下为常用拼接方式：
-    frame.can_id = (1 << 24) | (tau_int << 8) | motor_id; 
-    // 注意：有些固件版本要求 ID 尾部固定为 0xFF，主站 ID 放在中间，请根据实测调整。
+//     // 2. 构造扩展 CAN ID (29位)
+//     // Bit 28-24: Type=1
+//     // Bit 23-12: Torque (12 bits)
+//     // Bit 11-8:  Master ID (4 bits, 实际小米 ID 占位可能略有不同，请以 1.0 版本文档为准)
+//     // 注意：小米官方 ID 拼接逻辑较复杂，以下为常用拼接方式：
+//     frame.can_id = (1 << 24) | (tau_int << 8) | motor_id; 
+//     // 注意：有些固件版本要求 ID 尾部固定为 0xFF，主站 ID 放在中间，请根据实测调整。
 
-    frame.can_dlc = 8;
+//     // frame.can_dlc = 8;
 
-    // 3. 填充 Data 域 (大端序拼接，按小米文档 Byte 0 为高 8 位)
-    frame.data[0] = p_int >> 8;
-    frame.data[1] = p_int & 0xFF;
-    frame.data[2] = v_int >> 8;
-    frame.data[3] = v_int & 0xFF;
-    frame.data[4] = kp_int >> 8;
-    frame.data[5] = kp_int & 0xFF;
-    frame.data[6] = kd_int >> 8;
-    frame.data[7] = kd_int & 0xFF;
+//     // 3. 填充 Data 域 (大端序拼接，按小米文档 Byte 0 为高 8 位)
+//     frame.data[0] = p_int >> 8;
+//     frame.data[1] = p_int & 0xFF;
+//     frame.data[2] = v_int >> 8;
+//     frame.data[3] = v_int & 0xFF;
+//     frame.data[4] = kp_int >> 8;
+//     frame.data[5] = kp_int & 0xFF;
+//     frame.data[6] = kd_int >> 8;
+//     frame.data[7] = kd_int & 0xFF;
 
-    // 发送指令
-    emitMsg(frame.can_id, frame.data);
-}
+//     // 发送指令
+//     emitMsg(frame.can_id, frame.data);
+// }
 
 // CAN_Frame_t CyberGear_Encode_Enable(uint8_t target_id, uint8_t master_id) {
 //     CAN_Frame_t frame;

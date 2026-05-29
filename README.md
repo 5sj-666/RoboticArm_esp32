@@ -104,3 +104,12 @@ I (1012) GATTS_DEMO: ADD_DESCR_EVT, status 0, attr_handle 47, service_handle 44
 ## Troubleshooting
 
 For any technical queries, please open an [issue](https://github.com/espressif/esp-idf/issues) on GitHub. We will get back to you soon.
+
+
+
+系统设计：
+两个核心：
+  core0： 蓝牙和twai的接收和发送
+  core2： 机械臂的控制
+
+临界资源：蓝牙状态，  tawi状态， 机械臂状态，六个轴状态
