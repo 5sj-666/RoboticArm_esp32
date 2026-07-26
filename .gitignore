@@ -1,5 +1,6 @@
 
 /tutorial
 /build
+/build/*
 /backup
 /.vscode
