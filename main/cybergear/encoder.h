@@ -80,5 +80,8 @@ CAN_Frame_t motor_enable(uint8_t target_id, uint8_t master_id);
 CAN_Frame_t motor_disable(uint8_t target_id, uint8_t master_id);
 CAN_Frame_t motor_setzero(uint8_t target_id, uint8_t master_id);
 CAN_Frame_t motor_set_runmode(uint8_t target_id, uint8_t master_id, uint8_t run_mode);
+CAN_Frame_t read_param(uint8_t target_id, uint8_t master_id, uint16_t param_id);
+CAN_Frame_t write_param(uint8_t target_id, uint8_t master_id, uint16_t param_id, float value);
+
 
 #endif

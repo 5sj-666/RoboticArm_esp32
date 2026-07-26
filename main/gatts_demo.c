@@ -25,6 +25,7 @@
 #include "./cybergear/quinticCoeffs.h"
 #include "./cybergear/quinticCoeffs.c"
 #include "./test/test_quintic.c"
+// #include "./ble.h"
 
 
 // #include "freertos/queue.h"
@@ -36,8 +37,8 @@
 
 #define GATTS_TAG "GATTS_DEMO"
 
-static int bleState = 0; // 0: 未初始化, 1: 已初始化但未连接, 2: 已连接
-static int tawiState = 0; // 0: 未初始化, 1: 已初始化但未启动, 2: 已启动
+// static int bleState = 0; // 0: 未初始化, 1: 已初始化但未连接, 2: 已连接
+// static int tawiState = 0; // 0: 未初始化, 1: 已初始化但未启动, 2: 已启动
 
 
 /**
@@ -73,6 +74,25 @@ static void gatts_profile_a_event_handler(esp_gatts_cb_event_t event, esp_gatt_i
 #define PROFILE_A_APP_ID 0
 
 static CyberGear_State_t cur_motor_state;
+
+// QuinticTrajectory my_trj;
+// // float q0 = 0.0f,   q1 = 1.57f;
+// //     float v0 = 0.0f,   v1 = 0.0f;
+// //     float acc0 = 0.0f, acc1 = 0.0f;
+// //     float T = 1.0f;
+// // 关节1 ~ 6  滑杠控制模式： 起始位置（需要赋值），起始速度为0，加速度为0，时间为2s， 
+// QuinticTrajectory trj_21;
+// QuinticTrajectory trj_22;
+// QuinticTrajectory trj_23;
+// QuinticTrajectory trj_24;
+// QuinticTrajectory trj_25;
+// QuinticTrajectory trj_26;
+
+// 设置全局信号量，core2每次循环都读取信号量，以判断是否需要执行
+static int CONTROL_MODE = 1; // 0: idle状态  1：slider滑杆操作  2：关键帧操作
+// static int CONTROL_STATE = 0; // 0: idle  1： runing 2：pause  3：error
+// static int MOTOR_MODE = 0; // 0: 力矩模式 1. 速度模式 2. 位置模式 3：运控模式
+
 
 
 void numToUint8Array(float num, uint8_t arr[4]) {
@@ -925,7 +945,7 @@ void IRAM_ATTR motor_control_core1_task(void *pvParameters) {
     plan_quintic_rad(&my_trj, q0, q1, v0, v1, acc0, acc1, T);
 
     // 步骤 2：在控制循环中（例如每 10ms 循环一次），让 t 从 0 增加到 T
-    float dt = 0.01f; // 10ms 的控制周期
+    // float dt = 0.01f; // 10ms 的控制周期
     float current_time = 0.0f;
 
     // printf("开始运动...\n");
@@ -981,15 +1001,25 @@ void IRAM_ATTR motor_control_core1_task(void *pvParameters) {
     const float M_LOAD = 0.30f;       // 负载质量 300g -> 0.3kg
     const float L_ARM = 0.15f;        // 臂长 15cm -> 0.15m
     const float G_ACC = 9.81f;        // 重力加速度
-    const float J_MOTOR_OUT = 0.000153f; // 之前算出的电机自身折算到输出轴的惯量
+    // const float J_MOTOR_OUT = 0.000153f; // 之前算出的电机自身折算到输出轴的惯量
 
     // 15cm外300g负载引入的转动惯量
-    const float J_LOAD = M_LOAD * L_ARM * L_ARM; // 0.00675 kg.m^2
+    // const float J_LOAD = M_LOAD * L_ARM * L_ARM; // 0.00675 kg.m^2
     // 总惯量 = 电机自身惯量 + 负载惯量
-    const float J_TOTAL = J_MOTOR_OUT + J_LOAD;   // 0.006903 kg.m^2
+    // const float J_TOTAL = J_MOTOR_OUT + J_LOAD;   // 0.006903 kg.m^2
+
+
+    /// 适应滑杆的指令操作，需要将蓝牙接收到的信息，转移到此执行。需要的信息有：起始和结束的位置。 速度和加速度默认为0。时间默认为2s
+    /// 设置蓝牙的接收数据: 目前暂定为: [ 关节id， 起始位置， 终点位置， 时间 ]。 因为上位机可能改动时间的可能性较大。
+    /// 每个关节的重力系数和速度扭矩都是不同的，待考虑如何解决
+
 
     int i = 0; 
     while (1) {
+      if(CONTROL_MODE == 1) {
+        printf("---控制模式: slider");
+      }
+      CONTROL_MODE = 0;
       // printf("-----  五次多项式循环  ------ \n");
       if(current_time <= my_trj.duration) {
         float target_q, target_v, target_acc;
@@ -1004,14 +1034,14 @@ void IRAM_ATTR motor_control_core1_task(void *pvParameters) {
 
         // 2. 动态计算前馈力矩的两大核心分量
         // 分量 A: 克服总惯量所需的【加速度力矩】
-        float t_inertia = J_TOTAL * target_acc;
+        // float t_inertia = J_TOTAL * target_acc;
         
         // 分量 B: 克服当前角度下重力下坠所需的【平衡重力矩】
         // 注：假设 target_q = 0 为水平位置。如果你的坐标系不同，可能需要将 cosf 改为 sinf 
         float t_gravity = M_LOAD * G_ACC * L_ARM * cosf(target_q); 
         
         // 3. 最终合并为总前馈力矩
-        float t_ff = t_inertia + t_gravity;
+        // float t_ff = t_inertia + t_gravity;
 
         // CAN_Frame_t frame_ctrl = CyberGear_Encode_Control(23, target_q, target_v, 5.0f, 1.0f,  0.000153f * target_acc);
         CAN_Frame_t frame_ctrl = CyberGear_Encode_Control(23, target_q, target_v, 5.0f, 1.0f,  0.000153f * t_gravity);

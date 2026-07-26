@@ -117,7 +117,10 @@ void emitMsg(long unsigned int id,  uint8_t dataArr[]) {
     // printf("%hhu ", dataArr[i]);
   }
 
-  esp_err_t res = twai_transmit(&msg, portMAX_DELAY);
+  // esp_err_t res = twai_transmit(&msg, portMAX_DELAY);
+  twai_transmit(&msg, portMAX_DELAY);
+
+
   // if(res) {
   //   ESP_LOGE("TWAI 发送", "%x, -- %s", res, esp_err_to_name(res));
   //   // 控制台打印tawi状态
@@ -171,7 +174,7 @@ void emitMsg(long unsigned int id,  uint8_t dataArr[]) {
  */
 void recycle_transmit_msg() {
     long unsigned int id = 0x1A000000; //emitMsg
-    int data[8] = {0x05, 0x70, 0x00, 0x00, 0x07, 0x00, 0x7f, 0xff};
+    uint8_t data[8] = {0x05, 0x70, 0x00, 0x00, 0x07, 0x00, 0x7f, 0xff};
     // long unsigned int index = 0x1A000000;
     while(true) {
       id++;

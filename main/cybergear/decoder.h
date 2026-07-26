@@ -5,6 +5,7 @@
 #define CYBERGEAR_DECODE_H
 
 #include <stdint.h>
+#include <stdio.h>
 
 // 小米电机反馈数据结构
 typedef struct {

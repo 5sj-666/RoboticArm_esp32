@@ -1,6 +1,7 @@
 #include "./context.h"
 #include "./encoder.h"
 #include "../twai.h"
+#include "freertos/FreeRTOS.h"
 
 
 void send_motor_pos_mode_cmd(uint8_t motorID, uint8_t master_id, float spd, float pos) {

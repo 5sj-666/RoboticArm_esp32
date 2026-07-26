@@ -1,6 +1,8 @@
 
 #include "./context.h"
 #include "./encoder.h"
+#include <string.h>
+#include <stdio.h>
 
 // 内部线性映射函数：浮点转整型
 static uint16_t float_to_uint(float x, float x_min, float x_max, int bits) {

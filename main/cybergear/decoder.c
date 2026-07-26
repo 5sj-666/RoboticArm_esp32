@@ -1,7 +1,8 @@
 #include "./context.h"
 #include "./decoder.h"
 #include <inttypes.h>
-
+#include <stdio.h>
+#include <string.h>
 
 
 
