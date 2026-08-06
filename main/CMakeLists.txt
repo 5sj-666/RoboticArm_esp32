@@ -1,4 +1,9 @@
-idf_component_register(SRCS "cybergear1.c" "twai.c" "index.c" "gatts_demo.c"
-                    INCLUDE_DIRS "")
-# idf_component_register(SRCS "index.c" "index.c"
-#                     INCLUDE_DIRS "")
+idf_component_register(SRCS "ble.c" "gatts_demo.c"
+                            "twai.c"
+                            "cybergear/decoder.c"
+                            "cybergear/encoder.c"
+                            "cybergear/simpleCmd.c"
+                            "cybergear/quinticCoeffs.c"
+                            "test/test_quintic.c"
+                    INCLUDE_DIRS "." "cybergear" "test")
+

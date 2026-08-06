@@ -23,8 +23,8 @@ idf.py set-target <chip_name>
 
 ### Hardware Required
 
-* A development board with ESP32/ESP32-C3/ESP32-C2/ESP32-H2/ESP-S3 SoC (e.g., ESP32-DevKitC, ESP-WROVER-KIT, etc.)
-* A USB cable for Power supply and programming
+- A development board with ESP32/ESP32-C3/ESP32-C2/ESP32-H2/ESP-S3 SoC (e.g., ESP32-DevKitC, ESP-WROVER-KIT, etc.)
+- A USB cable for Power supply and programming
 
 See [Development Boards](https://www.espressif.com/en/products/devkits) for more information about it.
 
@@ -32,7 +32,7 @@ See [Development Boards](https://www.espressif.com/en/products/devkits) for more
 
 Run `idf.py -p PORT flash monitor` to build, flash and monitor the project.
 
-(To exit the serial monitor, type ``Ctrl-]``.)
+(To exit the serial monitor, type `Ctrl-]`.)
 
 See the [Getting Started Guide](https://idf.espressif.com/) for full steps to configure and use ESP-IDF to build projects.
 
@@ -59,6 +59,7 @@ memcpy(gl_profile_tab[PROFILE_X_APP_ID].service_id.id.uuid.uuid.uuid128, gatts_s
 ```
 
 3. Remove the following line(s)
+
 ```c
 gl_profile_tab[PROFILE_X_APP_ID].service_id.id.uuid.uuid.uuid16 = GATTS_SERVICE_UUID_TEST_X;
 ```
@@ -105,11 +106,15 @@ I (1012) GATTS_DEMO: ADD_DESCR_EVT, status 0, attr_handle 47, service_handle 44
 
 For any technical queries, please open an [issue](https://github.com/espressif/esp-idf/issues) on GitHub. We will get back to you soon.
 
-
-
 系统设计：
 两个核心：
-  core0： 蓝牙和twai的接收和发送
-  core2： 机械臂的控制
+core0： 蓝牙和twai的接收和发送
+core2： 机械臂的控制
 
-临界资源：蓝牙状态，  tawi状态， 机械臂状态，六个轴状态
+临界资源：蓝牙状态， tawi状态， 机械臂状态，六个轴状态
+
+滑杆控制模式简单流程图：
+
+用户 -> 拖动app上滑竿 -> app将起始，终点位置和过渡时间通过数组，使用蓝牙发送给单片机
+-> 单片机接收到数组，将其处理后，发送给core2计算 -> 接收到core的实时计算结果，将其转发给点击执行
+-> 执行结果通过蓝牙的notify回复给app

@@ -7,6 +7,8 @@
 #include "esp_err.h"
 #include "esp_log.h"
 #include "driver/twai.h"
+#include "./cybergear/decoder.h"
+#include "ble.h"
 
 
 
@@ -33,6 +35,7 @@ twai_general_config_t g_config = TWAI_GENERAL_CONFIG_DEFAULT(TX_GPIO_NUM, RX_GPI
 twai_timing_config_t t_config = TWAI_TIMING_CONFIG_1MBITS();
 twai_filter_config_t f_config = TWAI_FILTER_CONFIG_ACCEPT_ALL();
 
+static CyberGear_State_t cur_motor_state;
 
 void startTwai() {
   // 安装 TWAI 驱动程序
@@ -157,17 +160,110 @@ void emitMsg(long unsigned int id,  uint8_t dataArr[]) {
   // vTaskDelay(pdMS_TO_TICKS(20)); 
   vTaskDelay(pdMS_TO_TICKS(1)); 
 }
+ 
+/**
+ * @description 接收报文
+ */
+void receive_msg(void *arg) { // 发送相同的消息时，好像有时会丢失
+  (void)arg;
+  vTaskDelay(pdMS_TO_TICKS(500));
+  printf("开始接收报文 receive_msg\n");
+  while(true) { // FreeRTOS: FreeRTOS Task "TWAI_rx" should not return, Aborting now! 这个函数应该要死循环，不然报错
+    twai_message_t rx_msg;
+    twai_receive(&rx_msg, portMAX_DELAY);
+    ESP_LOGW(EXAMPLE_TAG, "--接收接收到can信号: %lu", rx_msg.identifier);
 
-// /**
-//  * @description 接收报文
-//  */
-// void receive_msg() { // 发送相同的消息时，好像有时会丢失
-//   while(true) { // FreeRTOS: FreeRTOS Task "TWAI_rx" should not return, Aborting now! 这个函数应该要死循环，不然报错
-//     twai_message_t rx_msg;
-//     twai_receive(&rx_msg, portMAX_DELAY);
-//     ESP_LOGW(EXAMPLE_TAG, "接收接收到can信号: %lu", rx_msg.identifier);
-//   }
-// }
+    CyberGear_Parse(rx_msg.identifier, rx_msg.data, &cur_motor_state);
+
+    uint8_t notify_data[12];
+
+    printf("帧内容 : ");
+    for (int i = 0; i < 12; ++i) {
+      if(i < 4) {
+        notify_data[i] = (rx_msg.identifier >> (8 * (3 - i))) & 0xff;
+      } else {
+        printf(" 0x%02X", rx_msg.data[i - 4]);
+        notify_data[i] = rx_msg.data[i - 4];
+      }
+    }
+    printf("\n");
+
+    ble_notify_data(notify_data, sizeof(notify_data));
+  }
+}
+
+void ctrl_task(void *arg)
+{
+    twai_reconfigure_alerts(TWAI_ALERT_ABOVE_ERR_WARN | TWAI_ALERT_ERR_PASS | TWAI_ALERT_BUS_OFF | TWAI_ALERT_ARB_LOST | TWAI_ALERT_ERR_ACTIVE | TWAI_ALERT_RECOVERY_IN_PROGRESS | TWAI_ALERT_ABOVE_ERR_WARN, NULL);
+
+    while (true) {
+        uint32_t alerts;
+        twai_read_alerts(&alerts, portMAX_DELAY);
+        if(alerts) {
+          switch(alerts) {
+            case TWAI_ALERT_TX_IDLE: 
+              printf("队列中无待传输报文 TWAI_ALERT_TX_IDLE \n");
+              break;
+
+            case TWAI_ALERT_TX_SUCCESS: 
+              printf("上一次传输成功 TWAI_ALERT_TX_SUCCESS \n");
+              break;
+
+            case TWAI_ALERT_RX_DATA: 
+              printf("收到一帧数据并添加到RX队列 TWAI_ALERT_RX_DATA \n");
+              break;
+            
+            case TWAI_ALERT_BELOW_ERR_WARN: 
+              printf("两个错误计数器都低于错误报警限制 TWAI_ALERT_BELOW_ERR_WARN \n");
+              break;
+
+            case TWAI_ALERT_ERR_ACTIVE: 
+              printf("TWAI 控制器已进入主动错误状态 TWAI_ALERT_ERR_ACTIVE \n");
+              break;
+
+            case TWAI_ALERT_RECOVERY_IN_PROGRESS: 
+              printf("TWAI控制器正在进行离线恢复 TWAI_ALERT_RECOVERY_IN_PROGRESS  \n");
+              break;
+
+            case TWAI_ALERT_BUS_RECOVERED: 
+              printf("TWAI 控制器已成功完成离线恢复 TWAI_ALERT_BUS_RECOVERED  \n");
+              break;
+            
+            case TWAI_ALERT_ARB_LOST: 
+              printf("TWAI 上一次传输丢失仲裁 TWAI_ALERT_ARB_LOST  \n");
+              break;
+
+            case TWAI_ALERT_ABOVE_ERR_WARN: 
+              printf("TWAI 有错误计数器超过了错误报警限制 TWAI_ALERT_ABOVE_ERR_WARN  \n");
+              break;
+
+            case TWAI_ALERT_BUS_ERROR: 
+              printf("TWAI 总线上发生了（位、填充、CRC、格式、ACK）错误 TWAI_ALERT_BUS_ERROR  \n");
+              break;
+
+            case TWAI_ALERT_TX_FAILED: 
+              printf("TWAI 上一次传输失败 TWAI_ALERT_TX_FAILED \n");
+              break;
+
+            case TWAI_ALERT_RX_QUEUE_FULL: 
+              printf("TWAI RX 队列已满，接收的帧丢失 TWAI_ALERT_RX_QUEUE_FULL  \n");
+              break;
+            
+            case TWAI_ALERT_ERR_PASS: 
+              printf("TWAI 控制器已进入被动错误状态 TWAI_ALERT_ERR_PASS  \n");
+              break;
+
+            case TWAI_ALERT_BUS_OFF: 
+              printf("离线条件已触发，TWAI 控制器无法干扰总线 TWAI_ALERT_BUS_OFF \n");
+              break;
+
+            default: 
+              break;
+          }
+        }
+    }
+
+}
 
 /**
  * @description 测试周期性发送报文

@@ -4,7 +4,10 @@
 #include <stdio.h>
 #include <string.h>
 
-
+static float uint16_to_float(uint16_t x, float min, float max) {
+    float range = max - min;
+    return (float)x * range / 65535.0f + min;
+}
 
 void CyberGear_Parse(uint32_t can_id, uint8_t* data, CyberGear_State_t* state) {
   int messageType = (can_id >> 24) & 0xFF; // 提取消息类型
