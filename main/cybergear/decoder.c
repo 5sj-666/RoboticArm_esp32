@@ -9,6 +9,13 @@ static float uint16_to_float(uint16_t x, float min, float max) {
     return (float)x * range / 65535.0f + min;
 }
 
+// static uint16_t float_to_uint16(float x, float min, float max) {
+//     if (x < min) x = min;
+//     else if (x > max) x = max;
+//     float range = max - min;
+//     return (uint16_t)((x - min) * 65535.0f / range);
+// }
+
 void CyberGear_Parse(uint32_t can_id, uint8_t* data, CyberGear_State_t* state) {
   int messageType = (can_id >> 24) & 0xFF; // 提取消息类型
   printf("通讯类型 %d 的 应答帧", messageType);

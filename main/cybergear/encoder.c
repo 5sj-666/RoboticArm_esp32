@@ -113,7 +113,7 @@ CAN_Frame_t CyberGear_Encode_Control(uint8_t target_id, float pos, float vel, fl
 // }
 
 /**
- * @brief 内部工具：生成基础管理帧 ID
+ * @brief 内部工具：生成扩展帧 ID
  */
 static uint32_t build_base_id(uint8_t cmd, uint8_t master_id, uint8_t target_id) {
     // 小米协议格式：CMD_ID(5bit) + 通讯类型(3bit,通常0) + 主站ID(8bit) + 目标ID(8bit)
@@ -228,7 +228,7 @@ CAN_Frame_t write_param(uint8_t target_id, uint8_t master_id, uint16_t param_id,
 }
 
 /**
- * @brief 设置运控模式
+ * @brief 设置电机runmode
  * @param run_mode 0: 运控模式  1: 位置模式  2: 速度模式  3: 电流模式
  */
 CAN_Frame_t motor_set_runmode(uint8_t target_id, uint8_t master_id, uint8_t run_mode) {

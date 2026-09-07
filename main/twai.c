@@ -9,6 +9,12 @@
 #include "driver/twai.h"
 #include "./cybergear/decoder.h"
 #include "ble.h"
+#include "custom_global_var.h"
+#include "utils/throttle.h"
+#include "utils/index.h"
+#include "cybergear/context.h"
+
+#include <string.h>
 
 
 
@@ -174,21 +180,70 @@ void receive_msg(void *arg) { // 发送相同的消息时，好像有时会丢�
     ESP_LOGW(EXAMPLE_TAG, "--接收接收到can信号: %lu", rx_msg.identifier);
 
     CyberGear_Parse(rx_msg.identifier, rx_msg.data, &cur_motor_state);
+    
+    int messageType = (rx_msg.identifier >> 24) & 0xFF;
+
+    /// 电机反馈帧的消息类型2时，将电机实时状态存入全局变量 joint_states 数组中
+    if(messageType == 2) {
+      joint_states[cur_motor_state.motor_id - 21].position = cur_motor_state.position;
+      joint_states[cur_motor_state.motor_id - 21].speed = cur_motor_state.speed;
+      joint_states[cur_motor_state.motor_id - 21].torque = cur_motor_state.torque;
+      joint_states[cur_motor_state.motor_id - 21].temperature = cur_motor_state.temperature;
+      joint_states[cur_motor_state.motor_id - 21].error_code = cur_motor_state.error_code;
+    }
+
 
     uint8_t notify_data[12];
 
-    printf("帧内容 : ");
+    // printf("帧内容 : ");
     for (int i = 0; i < 12; ++i) {
       if(i < 4) {
         notify_data[i] = (rx_msg.identifier >> (8 * (3 - i))) & 0xff;
       } else {
-        printf(" 0x%02X", rx_msg.data[i - 4]);
+        // printf(" 0x%02X", rx_msg.data[i - 4]);
         notify_data[i] = rx_msg.data[i - 4];
       }
     }
-    printf("\n");
+    // printf("\n");
 
-    ble_notify_data(notify_data, sizeof(notify_data));
+    /// 力矩模式： 将六个关节的位置信息返回给上位机，
+    /// 如果有6个关节，那么此处可能回接收到六次can信息，那么返回6次关节信息给上位机时不合适的，容易数据爆炸
+    /// 所以在此需要节流函数，每1秒向上位机返回一次关节数据
+    if(MOTOR_RUN_MODE == 3) {
+      // printf("MOTOR_RUN_MODE == 3, 发送关节位置数据给上位机\n");
+      // if (throttle_should_fire(&g_last_joint_report_tick, 1000)) {
+      //   float floats[7];
+      //   floats[0] = 3.0f;
+      //   for (int i = 1; i < 7; i++) {
+      //       floats[i] = joint_states[i - 1].position;
+      //   }
+
+      //   uint8_t bytes[sizeof(floats)];
+      //   memcpy(bytes, floats, sizeof(floats));
+      //   printf("发送的数据: ");
+      //   for(int i = 0; i < 7; i++) {
+      //     printf(" %f", floats[i]);
+      //   }
+      //   printf("\n");
+      //   printf("发送的byte数据: ");
+      //   for(int i = 0; i < sizeof(bytes); i++) {
+      //     printf(" 0x%02X", bytes[i]);
+      //   }
+      //   printf("\n");
+      //   float out[7];
+      //   memcpy(out, bytes, sizeof(out));
+      //   printf("发送的unit8_t数据反解: ");
+      //   for(int i = 0; i < 7; i++) {
+      //     printf(" %f", out[i]);
+      //   }
+      //   printf("\n");
+
+      //   ble_notify_data(bytes, sizeof(bytes));
+      // }
+    }else {
+      ble_notify_data(notify_data, sizeof(notify_data));
+    }
+
   }
 }
 

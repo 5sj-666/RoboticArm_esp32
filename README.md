@@ -118,3 +118,9 @@ core2： 机械臂的控制
 用户 -> 拖动app上滑竿 -> app将起始，终点位置和过渡时间通过数组，使用蓝牙发送给单片机
 -> 单片机接收到数组，将其处理后，发送给core2计算 -> 接收到core的实时计算结果，将其转发给点击执行
 -> 执行结果通过蓝牙的notify回复给app
+
+## vscode提示路径找不到问题：
+
+在c_cpp_properties.json中的"includePath"添加以下路径
+"C:/Espressif/frameworks/esp-idf-v5.2.2/tools",
+"C:/Espressif/frameworks/esp-idf-v5.2.2/components"

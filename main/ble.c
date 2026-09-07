@@ -16,8 +16,91 @@
 #include "sdkconfig.h"
 #include "ble.h"
 #include "twai.h"
+#include "./cybergear/encoder.h"
+#include "./cybergear/context.h"
+#include "custom_global_var.h"
+
+extern int MOTOR_RUN_MODE;
 
 #define GATTS_TAG "GATTS_DEMO"
+
+// --- 定时任务
+static TaskHandle_t g_timer_handle = NULL;
+
+static void timer_task(void *arg)
+{
+    while (1) {
+      
+      float floats[7];
+      floats[0] = 3.0f;
+      for (int i = 1; i < 7; i++) {
+          floats[i] = joint_states[i - 1].position;
+      }
+      printf("力矩模式定时发送关节角度:");
+      for(int i = 0; i < 7; i++) {
+        printf(" %f", floats[i]);
+      }
+      printf("\n");
+
+
+      uint8_t bytes[sizeof(floats)];
+      memcpy(bytes, floats, sizeof(floats));
+      // printf("发送的数据: ");
+      // for(int i = 0; i < 7; i++) {
+      //   printf(" %f", floats[i]);
+      // }
+      // printf("\n");
+      // printf("发送的byte数据: ");
+      // for(int i = 0; i < sizeof(bytes); i++) {
+      //   printf(" 0x%02X", bytes[i]);
+      // }
+      // printf("\n");
+      // float out[7];
+      // memcpy(out, bytes, sizeof(out));
+      // printf("发送的unit8_t数据反解: ");
+      // for(int i = 0; i < 7; i++) {
+      //   printf(" %f", out[i]);
+      // }
+      // printf("\n");
+
+      ble_notify_data(bytes, sizeof(bytes));
+      
+      vTaskDelay(pdMS_TO_TICKS(100));
+    }
+}
+
+void start_timer(void)
+{
+    xTaskCreate(timer_task, "timer_task", 4096, NULL, 5, &g_timer_handle);
+}
+
+void stop_timer(void)
+{
+    if (g_timer_handle != NULL) {
+        vTaskDelete(g_timer_handle);
+        g_timer_handle = NULL;
+    }
+}
+// ---定时任务结束
+
+
+static void bytes_to_float_array(const uint8_t *src, float *dst, size_t float_count)
+{
+    for (size_t i = 0; i < float_count; i++) {
+        uint8_t bytes[4];
+        memcpy(bytes, src + i * 4, 4);
+
+        // 这里按 little-endian 解释成 float
+        uint32_t u = ((uint32_t)bytes[0]) |
+                     ((uint32_t)bytes[1] << 8) |
+                     ((uint32_t)bytes[2] << 16) |
+                     ((uint32_t)bytes[3] << 24);
+
+        float value = 0.0f;
+        memcpy(&value, &u, sizeof(float));
+        dst[i] = value;
+    }
+}
 
 // static int bleState = 0; // 0: 未初始化, 1: 已初始化但未连接, 2: 已连接
 // static int tawiState = 0; // 0: 未初始化, 1: 已初始化但未启动, 2: 已启动
@@ -371,6 +454,7 @@ static void gatts_profile_a_event_handler(esp_gatts_cb_event_t event, esp_gatt_i
         // ESP_LOGW(GATTS_TAG, "GATT_WRITE_EVT, value len %d, value :", param->write.len);
         esp_log_buffer_hex(GATTS_TAG, param->write.value, param->write.len);
 
+        printf("蓝牙写入数据长度: %d \n", param->write.len);
         // for(int i = 0; i < param->write.len; i++) {
         //   printf("遍历蓝牙%d值: %d", i, param->write.value[i]);
         // }
@@ -378,6 +462,68 @@ static void gatts_profile_a_event_handler(esp_gatts_cb_event_t event, esp_gatt_i
         // 关键：接收写入数据
         uint8_t *data = param->write.value;
         uint16_t len = param->write.len;
+
+
+        /// 对接收到的数据进行区别:
+        /// 数据长度为1的话，更改模式：[0: 运控模式 1: 位置模式 2: 速度模式 3: 电流/力矩模式], 速度模式暂时用不到
+        /// 4. 读取当前电机信息
+        if(len == 1) {
+          if(param->write.value[0] == 3) {
+            printf("进入力矩模式 \n");
+            /// 1. 将全局的模式变量设置为电流模式
+            MOTOR_RUN_MODE = 3;
+            /// 2. 发送使能指令,runmode改为3
+            /// 3. 将twai反馈的实时电机信息返回给上位机。 上位机将力矩信息返回回来
+            /// 4. 持续获取力矩信息（[3, 六个力矩信息]）
+            /// 5. 将力矩信息通过tawi发送电机（设置最大的力矩限额）
+
+            /// 21 ~ 26是电机id
+            for(int i = 21; i <= 26; i++) {
+              CAN_Frame_t enableCmd = motor_enable(i, 255);
+              emitMsg(enableCmd.can_id, enableCmd.data);
+              printf("ble 力矩: 使能");
+              CAN_Frame_t runModeCmd = motor_set_runmode(i, 25, 3);
+              emitMsg(runModeCmd.can_id, runModeCmd.data);
+              printf("ble 力矩: runModeCmd");
+            }
+
+            start_timer();
+          }else {
+            stop_timer();
+          }
+        }
+
+        /// 数组为7 ，第一个为指令区分，2-6是力矩数据
+        if(len == 28) {
+          float data[len / sizeof(float)];
+          bytes_to_float_array(param->write.value, data, len / sizeof(float));
+          /// 将蓝牙接收到的unit8数组转为float
+          
+
+          printf("len==7, data[0] = %f , data[1] = %f, data[2] = %f, data[3] = %f, data[4] = %f, data[5] = %f, data[6] = %f \n", data[0], data[1], data[2], data[3], data[4], data[5], data[6]);
+
+          if((int)data[0] == 3) {
+            printf("设置力矩指令函数 \n");
+            for(int i = 21; i <= 26; i++) {
+              /// 发送力矩指令
+              float iq = 0.0;
+              if(i == 20) {
+                // iq = -data[i - 20] / 0.522;
+                iq = -data[i - 20] / 0.7;
+              } else {
+                iq = data[i - 20] / 0.7;
+              }
+
+              CAN_Frame_t frame_iq = write_param(i, 255, PARAM_IQ_REF, iq);
+              emitMsg(frame_iq.can_id, frame_iq.data); 
+            }
+            printf("---设置力矩完成--- \n");
+          }
+             
+
+        }
+
+
         if(len == 48) { // 48字节数据 发送的数组（float数组是12个长度），六个关节的位置和速度，
           // 计算 float 个数
           int float_count = len / sizeof(float);
@@ -435,7 +581,7 @@ static void gatts_profile_a_event_handler(esp_gatts_cb_event_t event, esp_gatt_i
               vTaskDelay(pdMS_TO_TICKS(1)); // 延时 1ms，安全！
 
           }
-        }else { // 发送的是单条指令（暂时如此）
+        }else if(len == 12) { // 发送的是单条指令（暂时如此）
           // 将接收到的蓝牙数据做处理，提取出想要格式的帧id和帧数据
           unsigned int frameId = 0;
           uint8_t frameData[8];
@@ -646,6 +792,8 @@ static void gatts_profile_a_event_handler(esp_gatts_cb_event_t event, esp_gatt_i
         // ESP_LOGI(GATTS_TAG, "ESP_GATTS_DISCONNECT_EVT, disconnect reason 0x%x", param->disconnect.reason);
         ESP_LOGI(GATTS_TAG, "ESP_GATTS_DISCONNECT_EVT, 断开连接， 原因: 0x%x", param->disconnect.reason);
         esp_ble_gap_start_advertising(&adv_params);
+        /// 清掉定时器
+        stop_timer();
         break;
     // profile配置事件
     case ESP_GATTS_CONF_EVT:
